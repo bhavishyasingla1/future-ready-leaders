@@ -1,0 +1,8 @@
+.DS_Store
+.vercel/
+# build output (copy of site/), keep only the Vercel config
+dist/*
+!dist/vercel.json
+# internal notes, founder spec and screenshots stay local
+docs/
+reference/

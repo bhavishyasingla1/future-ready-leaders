@@ -1,0 +1,46 @@
+/* Why + Program, mobile first. Spec: white cards, 1px #E4E4E7 border, 16px radius. */
+
+/* ---- Why: four cards (big text, one line, source link) ---- */
+.frl-why__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
+.frl-why__row {
+  display: flex; flex-direction: column; min-width: 0;
+  padding: var(--s-6); background: #fff; border: 1px solid var(--line); border-radius: var(--r-card);
+  transition: border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+}
+.frl-why__row:hover { border-color: var(--soft-border); box-shadow: var(--lift-1); }
+.frl-why__row p { margin: 0; }
+.frl-why__tag { font-size: var(--fs-label); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.frl-why__fig { margin-top: var(--s-2) !important; font-size: 1.75rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: var(--brand); }
+.frl-why__text { margin-top: var(--s-2) !important; font-size: 1rem; line-height: 1.6; color: var(--ink-2); }
+.frl-why__srcs { display: flex; flex-wrap: wrap; column-gap: var(--s-4); margin-top: auto !important; padding-top: var(--s-2); }
+.frl-why__srcs a {
+  display: inline-flex; align-items: center; min-height: var(--tap);
+  font-size: var(--fs-small); font-weight: 600; color: var(--brand);
+  text-decoration: underline; text-decoration-color: var(--soft-border); text-underline-offset: 3px;
+}
+.frl-why__srcs a:hover { text-decoration-color: currentColor; }
+.frl-why__srcs a:focus-visible { border-radius: 4px; }
+
+/* ---- Program at a glance: 8 fact cards, icon tile left, 3 per row on desktop ---- */
+.frl-prog__grid { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-4); }
+.frl-prog__item {
+  flex: 1 1 100%; min-width: 0;
+  display: grid; grid-template-columns: 48px 1fr; column-gap: var(--s-4); align-items: start;
+  padding: var(--s-5); background: #fff; border: 1px solid var(--line); border-radius: var(--r-card);
+  transition: border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+}
+.frl-prog__item:hover { border-color: var(--brand-bright); box-shadow: var(--lift-1); }
+.frl-prog__icon { grid-row: span 2; width: 48px; height: 48px; border-radius: var(--r-inner); background: var(--tint-strong); color: var(--brand-bright); display: grid; place-items: center; }
+.frl-prog__title { margin: 2px 0 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.3; color: var(--ink); }
+.frl-prog__desc { margin: var(--s-1) 0 0; font-size: 1rem; line-height: 1.5; color: var(--ink-3); }
+
+@media (min-width: 600px) {
+  .frl-why__list { grid-template-columns: 1fr 1fr; }
+  .frl-prog__item { flex: 0 0 calc((100% - var(--s-4)) / 2); }
+}
+@media (min-width: 900px) {
+  .frl-why__list { grid-template-columns: repeat(4, 1fr); gap: var(--s-5); }
+  .frl-prog__grid { gap: var(--s-5); }
+  .frl-prog__item { flex: 0 0 calc((100% - 2 * var(--s-5)) / 3); padding: var(--s-6); }
+}
+.frl-prog__item { grid-template-rows: auto 1fr; }

@@ -1,0 +1,25 @@
+/* Orchestrator polish pass */
+
+
+
+
+
+
+
+/* Skip link */
+.frl-skip { position: absolute; left: 12px; top: -48px; z-index: 2000; background: #18181B; color: #fff; padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 14px; text-decoration: none; }
+.frl-skip:focus { top: 12px; }
+
+/* No-JS: never leave content hidden */
+html:not(.js) .reveal { opacity: 1 !important; transform: none !important; }
+
+
+
+/* Visible keyboard focus in the form */
+.payment-form__field select:focus-visible, .payment-form__field input:focus-visible { outline: 3px solid #7C3AED; outline-offset: 2px; }
+
+/* Balanced headlines */
+.section-header__title, .hero__title, h1, h2 { text-wrap: balance; }
+
+/* Footer logo: 44px tap area */
+.footer__logo { display: inline-flex; align-items: center; min-height: 44px; }

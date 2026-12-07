@@ -1,0 +1,85 @@
+/* Sections 12 (support, not mine: untouched), 14 FAQ, 15 final CTA */
+.frl-support { background: #fff; }
+.frl-support__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+.frl-support__card { background: #fff; border: 1px solid #E4E4E7; border-radius: 16px; padding: 28px; transition: transform .2s ease-out, border-color .2s ease-out, box-shadow .2s ease-out; }
+.frl-support__card:hover { transform: translateY(-3px); border-color: #7C3AED; box-shadow: 0 12px 28px rgba(124,58,237,.1); }
+.frl-support__icon { width: 52px; height: 52px; border-radius: 14px; background: rgba(124,58,237,.08); color: #7C3AED; display: grid; place-items: center; margin-bottom: 18px; }
+.frl-support__card h3 { font-size: 1.15rem; font-weight: 800; color: #18181B; margin: 0 0 8px; }
+.frl-support__card p { color: #52525B; margin: 0; line-height: 1.6; }
+
+@media (max-width: 900px) {
+  .frl-support__grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frl-support__card { transition: none; }
+  .frl-support__card:hover { transform: none; }
+}
+
+/* ============ 14 FAQ (phone first) ============ */
+.section--faq { padding: var(--section-py) 0; }
+.faq-accordion { max-width: 800px; margin: 0; gap: 0; border-top: 1px solid var(--line); }
+@media (min-width: 900px) { .faq-accordion { margin-inline: auto; } }
+.faq-item {
+  background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+  box-shadow: none; transform: none;
+}
+.faq-item:hover, .faq-item.active { transform: none; box-shadow: none; border-color: var(--line); background: transparent; }
+.faq-item__header { min-height: 56px; padding: var(--s-3) 0; gap: var(--s-4); text-align: left; }
+.faq-item__header:focus-visible { outline: 3px solid var(--brand-bright); outline-offset: 2px; border-radius: var(--r-inner); }
+.faq-item__question {
+  font-size: 1rem; line-height: 1.4; font-weight: 700; padding-right: 0; color: var(--ink);
+  text-align: left; flex: 1; min-width: 0;
+}
+.faq-item__trigger-btn { width: 36px; height: 36px; min-width: 36px; }
+.faq-item__content { padding: 0 var(--s-2) var(--s-5) 0; font-size: 1rem; line-height: 1.65; color: var(--ink-2); max-width: 62ch; }
+@media (min-width: 900px) {
+  .faq-item__header { padding: var(--s-5) 0; }
+  .faq-item__question { font-size: 1.125rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-item, .faq-item__body, .faq-item__icon-svg, .faq-item__trigger-btn { transition: none; }
+}
+
+/* ============ 15 Final CTA (phone first) ============ */
+.final-cta { padding: var(--s-12) 0; }
+.final-cta__glow-1, .final-cta__glow-2 { max-width: 100vw; }
+.final-cta__glow-1 { top: -200px; left: -200px; }
+.final-cta__glow-2 { bottom: -160px; right: -160px; }
+.frl-final {
+  position: relative; z-index: 1; display: flex; flex-direction: column;
+  background: linear-gradient(135deg, #EDE5FF 0%, #F5F0FF 100%); border: 1px solid #D9C7FF;
+  max-width: 760px; margin: 0 auto; padding: var(--s-6) var(--s-5);
+  align-items: flex-start; text-align: left; border-radius: var(--r-outer);
+  box-shadow: var(--lift-1);
+}
+.final-cta__eyebrow { margin-bottom: var(--s-4); padding: 6px 12px; line-height: 1.4; font-size: 0.75rem; letter-spacing: 0.04em; }
+.final-cta__title { font-size: var(--fs-h2); line-height: 1.15; margin-bottom: var(--s-4); }
+.frl-final .final-cta__deliverables { gap: var(--s-2); margin: 0 0 var(--s-5); font-size: 1rem; }
+.frl-final .final-cta__pricing { align-items: flex-start; text-align: left; margin-bottom: var(--s-5); }
+.final-cta__price { font-size: 1.75rem; line-height: 1.2; }
+.final-cta__pricing-note { color: var(--ink-3); font-size: 0.875rem; }
+.frl-final .final-cta__buttons { display: grid; gap: var(--s-3); width: 100%; max-width: none; margin: 0; grid-template-columns: minmax(0, 1fr); justify-content: stretch; }
+.frl-final .final-cta__buttons .btn { width: 100%; justify-content: center; min-height: 52px; padding-block: 14px; }
+.frl-final__small { margin: var(--s-4) 0 0; color: var(--ink-3); font-size: 1rem; }
+.frl-final__small a { color: var(--brand); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+@media (min-width: 600px) {
+  .final-cta { padding: var(--s-16) 0; }
+  .frl-final { padding: var(--s-10); }
+  .frl-final .final-cta__buttons { display: flex; flex-direction: row; flex-wrap: wrap; width: auto; justify-content: flex-start; }
+  .frl-final .final-cta__buttons .btn { width: auto; }
+}
+@media (min-width: 900px) {
+  .final-cta { padding: var(--s-24) 0; }
+  .frl-final { padding: 48px; align-items: center; text-align: center; box-shadow: 0 20px 48px rgba(124,58,237,.12); }
+  .frl-final .final-cta__deliverables { text-align: left; }
+  .frl-final .final-cta__pricing { align-items: center; text-align: center; }
+  .frl-final .final-cta__buttons { justify-content: center; }
+  .final-cta__price { font-size: 2.1rem; }
+  .final-cta__glow-1 { top: -150px; left: -150px; }
+  .final-cta__glow-2 { bottom: -100px; right: -100px; }
+}
+
+/* CTA eyebrow is a flex row: keep its text as one run */
+.final-cta__eyebrow > span { display: inline; }
+.final-cta__glow-1, .final-cta__glow-2 { width: 280px; height: 280px; }
+@media (min-width: 900px) { .final-cta__glow-1 { width: 500px; height: 500px; } .final-cta__glow-2 { width: 400px; height: 400px; } }

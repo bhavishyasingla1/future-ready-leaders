@@ -1,0 +1,84 @@
+/* 13 Trust (phone first) */
+.frl-trust { padding: var(--section-py) 0; background: #fafaff; }
+.frl-trust .section-header { margin-bottom: var(--s-8); }
+.section-header__eyebrow--trust { display: inline-block; font-size: 0.75rem; letter-spacing: 0.06em; padding: 5px 12px; margin-bottom: var(--s-3); }
+
+/* Stats: four numbers, hairlines, no tiles */
+.frl-stats { display: grid; grid-template-columns: 1fr 1fr; margin: 0; border-top: 1px solid var(--line); }
+.frl-stat { display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: var(--s-5) 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.frl-stat:nth-child(odd) { padding-right: var(--s-4); border-right: 1px solid var(--line); }
+.frl-stat:nth-child(even) { padding-left: var(--s-5); }
+.frl-stat__num { margin: 0; font-size: 1.875rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: var(--brand); overflow-wrap: anywhere; }
+.frl-stat__label { font-size: 0.875rem; font-weight: 600; color: var(--ink-3); line-height: 1.3; order: 2; }
+.frl-stat__num { order: 1; }
+
+/* Logo slots: 3 columns */
+.frl-logos { margin-top: var(--s-10); text-align: left; }
+.frl-logos__label { margin: 0 0 var(--s-3); color: var(--ink-3); font-size: 0.875rem; }
+.frl-logos__row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-2); }
+.frl-logos__slot { display: grid; place-items: center; min-height: 56px; padding: 6px; background: #fff; border: 1.5px dashed #D9C7FF; font-weight: 600; border-radius: var(--r-inner); color: var(--ink-3); font-size: 0.75rem; line-height: 1.25; text-align: center; }
+
+/* Testimonials: snap rail, next card peeks */
+.frl-quotes { margin-top: var(--s-8); display: grid; }
+.frl-quotes.frl-rail { grid-auto-columns: 82%; gap: var(--s-3); }
+.frl-quotes.frl-rail:focus-visible { outline-offset: -3px; }
+.frl-quote { margin: 0; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); padding: var(--s-5); gap: var(--s-3); border-radius: var(--r-card); }
+.frl-quote__stars { color: var(--amber); letter-spacing: 2px; font-size: 1rem; }
+.frl-quote blockquote { margin: 0; color: var(--ink); flex: 1; }
+.frl-quote figcaption { display: flex; align-items: center; gap: var(--s-3); }
+.frl-quote__avatar { flex: none; width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #7C3AED, #4F46E5); color: #fff; font-weight: 800; display: grid; place-items: center; }
+.frl-quote blockquote { font-size: 1rem; line-height: 1.6; }
+.frl-quote__who { color: var(--ink-3); font-size: 0.875rem; }
+
+@media (min-width: 600px) {
+  .frl-stat__num { font-size: 2.25rem; }
+  .frl-logos__row { grid-template-columns: repeat(6, 1fr); }
+  .frl-quotes.frl-rail { grid-auto-columns: 46%; }
+}
+@media (min-width: 900px) {
+  .frl-trust { padding: var(--s-24) 0; }
+  .frl-stats { grid-template-columns: repeat(4, 1fr); border-top: 0; }
+  .frl-stat { align-items: center; text-align: center; border-bottom: 0; border-right: 1px solid var(--line); padding: var(--s-4); }
+  .frl-stat:nth-child(odd), .frl-stat:nth-child(even) { padding: var(--s-4); }
+  .frl-stat:last-child { border-right: 0; }
+  .frl-stat__num { font-size: 2.75rem; }
+  .frl-logos { margin-top: var(--s-16); text-align: center; }
+  .frl-logos__slot { min-height: 72px; }
+  .frl-quotes, .frl-quotes.frl-rail {
+    display: grid; grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); grid-auto-columns: auto;
+    overflow: visible; margin-inline: 0; padding: 0; gap: var(--s-6); margin-top: var(--s-12);
+  }
+  .frl-quote { padding: 28px; }
+}
+
+/* Partner logos: same marquee as codju.com (full colour, 9 crests, 5s per school) */
+.frl-logos__label, .frl-quotes__label { margin: 0 0 var(--s-5); text-align: center; font-size: var(--fs-label); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--brand); }
+.frl-marquee { width: 100%; overflow: hidden; white-space: nowrap; }
+.frl-marquee__content { display: inline-block; animation: frl-marquee 45s linear infinite; will-change: transform; contain: layout style; }
+.frl-marquee__logo { display: inline-block; vertical-align: middle; height: 48px; width: auto; max-width: 120px; margin-right: 3rem; object-fit: contain; pointer-events: none; user-select: none; }
+@media (min-width: 640px) { .frl-marquee__logo { height: 56px; max-width: 140px; margin-right: 4rem; } }
+@media (min-width: 768px) { .frl-marquee__logo { height: 72px; max-width: 156px; margin-right: 5.6rem; } }
+@keyframes frl-marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .frl-marquee { white-space: normal; }
+  .frl-marquee__content { animation: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 40px; }
+  .frl-marquee__logo { margin: 0; }
+  .frl-marquee__logo[aria-hidden] { display: none; }
+}
+
+/* Testimonials: real quotes with photos */
+.frl-quotes__label { margin-top: var(--s-12); }
+.frl-quotes { margin-top: 0; }
+.frl-quote { position: relative; }
+.frl-quote__mark { color: #C4B5FD; }
+.frl-quote blockquote { font-size: 1rem; line-height: 1.65; color: var(--ink-2); }
+.frl-quote figcaption { padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.frl-quote__avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: var(--tint); box-shadow: 0 0 0 2px #fff, 0 0 0 3px #D9C7FF; }
+.frl-quote__who { display: flex; flex-direction: column; gap: 2px; line-height: 1.3; }
+.frl-quote__who strong { color: var(--ink); font-size: 0.9375rem; }
+.frl-quote__who span { color: var(--brand); font-size: 0.8125rem; font-weight: 600; }
+@media (min-width: 900px) {
+  .frl-marquee__track img { height: 52px; }
+  .frl-quotes__label { margin-top: var(--s-16); }
+  .frl-quotes, .frl-quotes.frl-rail { margin-top: 0; }
+}
