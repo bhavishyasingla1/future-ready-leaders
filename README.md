@@ -1,7 +1,10 @@
-# Future Ready Leaders landing page
+# Future Ready Leaders Landing Page
 
-Landing page for Codju's **Future Ready Leaders** course: 2 live AI sessions for school principals, a new cohort every month.
-Built on the AI Creator Camp page's design (summercamp.codju.com) with copy from Rohit sir's spec (kept private, not in this repo).
+**A landing page for Codju's AI course for school principals.** Two live sessions, a new group every month. Principals can read about the course, watch the invite video and ask for a seat.
+
+**[See the page](https://future-ready-leaders.vercel.app)** (still a draft, so it is hidden from Google on purpose)
+
+![Future Ready Leaders page with the course title and invite video](screenshots/home.jpg)
 
 ## Run it
 
@@ -38,3 +41,7 @@ Then open http://localhost:8791.
 ## Deploy
 
 Live at https://future-ready-leaders.vercel.app (noindex). Run `python3 build.py` in `site/`, copy `index.html`, `css/`, `js/`, `assets/` to `dist/`, then from `dist/`: `npx vercel@latest deploy --prod --yes --name future-ready-leaders`.
+
+---
+
+Made by [Bhavishya Singla](https://bhavishyasingla.com). I build things with AI and show you how. [GitHub](https://github.com/bhavishyasingla1) · [LinkedIn](https://www.linkedin.com/in/bhavishyasingla1/)

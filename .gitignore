@@ -6,3 +6,11 @@ dist/*
 # internal notes, founder spec and screenshots stay local
 docs/
 reference/
+
+# Secrets and local settings: never commit these
+.env
+.env.*
+!.env.example
+.dev.vars
+*.pem
+*.key
